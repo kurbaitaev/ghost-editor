@@ -37,11 +37,13 @@ https://github.com/user-attachments/assets/312f6910-a8a0-4424-9dd4-612cd079a2e7
 
 ## Install
 
-Paste into [Claude Code](https://claude.com/claude-code):
+Paste into [Claude Code](https://claude.com/claude-code) or [Codex](https://openai.com/codex) on your Mac:
 
 ```text
-Install the ghost-editor skill: clone https://github.com/kurbaitaev/ghost-editor into ~/.claude/skills/ghost-editor and follow its docs/INSTALL.md.
+Install the ghost-editor skill: clone https://github.com/kurbaitaev/ghost-editor into ~/.claude/skills/ghost-editor (in Codex, also link it into ~/.codex/skills/ghost-editor) and follow its docs/INSTALL.md.
 ```
+
+It installs on your own computer, so the ChatGPT and Claude chat apps can't do it: they can't reach your Mac.
 
 Then:
 

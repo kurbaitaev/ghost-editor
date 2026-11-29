@@ -1,8 +1,11 @@
 # Installing ghost-editor
 
-The easy way: paste this into [Claude Code](https://claude.com/claude-code):
+The easy way: paste this into [Claude Code](https://claude.com/claude-code) or [Codex](https://openai.com/codex) on your Mac:
 
-> Install the ghost-editor skill: clone https://github.com/kurbaitaev/ghost-editor into ~/.claude/skills/ghost-editor and follow its docs/INSTALL.md.
+> Install the ghost-editor skill: clone https://github.com/kurbaitaev/ghost-editor into ~/.claude/skills/ghost-editor (in Codex, also link it into ~/.codex/skills/ghost-editor) and follow its docs/INSTALL.md.
+
+It has to be a coding agent on your own computer. The ChatGPT and Claude chat apps run commands on their own servers,
+with no access to your Mac, so the install fails there (for example "Could not resolve host: github.com").
 
 Your agent does the rest and tells you if it needs anything from you.
 
@@ -15,6 +18,10 @@ Work through these steps in order. Tell the user in plain words what you're inst
 1. **Clone** (skip if already there):
    ```bash
    git clone https://github.com/kurbaitaev/ghost-editor ~/.claude/skills/ghost-editor
+   ```
+   If you are Codex, also link it where Codex looks for skills:
+   ```bash
+   mkdir -p ~/.codex/skills && ln -sfn ~/.claude/skills/ghost-editor ~/.codex/skills/ghost-editor
    ```
 2. **Check what's missing:**
    ```bash
@@ -70,4 +77,4 @@ bash scripts/doctor.sh
 python3 scripts/library_restore.py
 ```
 
-**Other agents** (untested; it is built with Claude Code). Codex, or any agent that reads Agent Skills: clone or symlink the folder into that agent's skills directory. Any other agent: tell it "Follow `<path>/ghost-editor/SKILL.md` to edit this recording." Every step is a plain shell command.
+**Other agents.** It is built and tested with Claude Code; Codex is covered above but less tested. Any other agent that reads Agent Skills: clone or symlink the folder into that agent's skills directory. Any other agent: tell it "Follow `<path>/ghost-editor/SKILL.md` to edit this recording." Every step is a plain shell command.
