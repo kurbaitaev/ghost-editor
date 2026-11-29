@@ -120,7 +120,7 @@ def main():
     sh(["ffmpeg", "-v", "error", "-y", "-i", src, "-vn", "-ac", "1", "-ar", str(SR), os.path.join(work, "build", "voice-clean.wav")])
     fails = []
     json.dump({"source": src, "denoised": "build/voice-clean.wav", "segments": segs, "eyes": [0.5, 0.45], "tight": 1.0},
-              open(os.path.join(work, "cut.json"), "w"), indent=1)
+              open(os.path.join(work, "cut.json"), "w", encoding="utf-8"), indent=1)
     fails += run_and_check(a.script, work, [], ("wide", "tight"), len(segs), preroll=[])
     # the same cut as plan pieces: split edits + alt framing
     pieces, prev = [], 0
@@ -131,7 +131,7 @@ def main():
         prev = ve
     json.dump({"pieces": pieces}, open(os.path.join(work, "build", "plan.json"), "w"), indent=1)
     json.dump({"source": src, "denoised": "build/voice-clean.wav", "eyes": [0.5, 0.45], "tight": 2.0, "framings": ["wide", "tight", "alt"]},
-              open(os.path.join(work, "cut.json"), "w"), indent=1)
+              open(os.path.join(work, "cut.json"), "w", encoding="utf-8"), indent=1)
     starts = [sum(round((q["vb"] - q["va"]) * FPS) for q in pieces[:k]) for k in range(len(pieces))]
     pre_at = [f for k in range(1, len(pieces), 2) for f in (starts[k], starts[k] + 1)]
     fails += run_and_check(a.script, work, ["--plan", "build/plan.json"], ("wide", "tight", "alt"), len(segs), rawcut=True, preroll=pre_at)

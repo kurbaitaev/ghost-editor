@@ -16,7 +16,7 @@ ap.add_argument("project"); ap.add_argument("xfade_ms", nargs="?", type=float, d
 ap.add_argument("--plan"); ap.add_argument("--audio"); ap.add_argument("--out")
 A = ap.parse_args()
 P = os.path.abspath(A.project); XF = A.xfade_ms / 1000; FPS = 30
-cp = os.path.join(P, "cut.json"); c = json.load(open(cp)) if os.path.exists(cp) else {}
+cp = os.path.join(P, "cut.json"); c = json.load(open(cp, encoding="utf-8")) if os.path.exists(cp) else {}
 plan = json.load(open(os.path.join(P, A.plan))) if A.plan else None
 if plan:
     SEG = [(q["a"], q["b"]) for q in plan["pieces"]]
@@ -77,7 +77,7 @@ subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "f32le", "-ar", str(SR), "-
 chain = ("highpass=f=70,deesser=i=0.35:m=0.5:f=0.5:s=o,acompressor=threshold=-22dB:ratio=2:attack=12:release=160:knee=6:makeup=1,agate=threshold=0.006:ratio=1.8:range=0.4:attack=8:release=300:knee=4,"
          "equalizer=f=180:t=q:w=1.2:g=2,equalizer=f=3200:t=q:w=1.5:g=0.8")
 m = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", raw, "-af", chain + ",loudnorm=I=-16:TP=-1.5:LRA=9:print_format=json", "-f", "null", "-"],
-                   capture_output=True, text=True).stderr
+                   capture_output=True, text=True, encoding="utf-8", errors="replace").stderr
 j = json.loads(m[m.rindex("{"):m.rindex("}") + 1])
 outp = os.path.join(P, A.out or "assets/voice.wav"); os.makedirs(os.path.dirname(outp), exist_ok=True)
 subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", raw, "-af", chain + f",loudnorm=I=-16:TP=-1.5:LRA=9:measured_I={j['input_i']}:measured_TP={j['input_tp']}"

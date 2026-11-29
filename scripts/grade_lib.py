@@ -18,6 +18,7 @@ import json
 import os
 import re
 import subprocess
+import sys
 
 import numpy as np
 
@@ -223,7 +224,7 @@ def write_cube(path, p, transfer=None, n=None):
     b, gg, r = np.meshgrid(g, g, g, indexing="ij")          # .cube order: R fastest, then G, then B
     rgb = np.stack([r, gg, b], -1).reshape(-1, 3)
     out = transform(rgb, p, transfer)
-    with open(path, "w") as f:
+    with open(path, "w", encoding="utf-8") as f:
         f.write(f"TITLE \"ghost-editor conform\"\nLUT_3D_SIZE {n}\nDOMAIN_MIN 0 0 0\nDOMAIN_MAX 1 1 1\n")
         np.savetxt(f, out, fmt="%.6f")
     return path
@@ -235,7 +236,7 @@ def probe(path):
                                    "stream=width,height,r_frame_rate,avg_frame_rate,color_transfer,color_primaries,color_space,pix_fmt,codec_name"
                                    ":stream_side_data=rotation,side_data_type,crop_left,crop_right,crop_top,crop_bottom:format=duration",
                                    "-of", "json", path],
-                                  capture_output=True, text=True, check=True).stdout)
+                                  capture_output=True, text=True, encoding="utf-8", errors="replace", check=True).stdout)
     s = j["streams"][0]
     n, d = s.get("avg_frame_rate", "0/1").split("/")
     fps = float(n) / float(d) if float(d) and float(n) else 0.0
@@ -286,6 +287,8 @@ STILL_EXT = lambda p: os.path.splitext(p)[1].lower() in (".jpg", ".jpeg", ".png"
 
 OWN_ROOTS = [os.path.expanduser(r) for r in ("~/Pictures/Photos Library.photoslibrary", "~/Movies",
                                              "~/Library/CloudStorage")]
+if sys.platform != "darwin":  # Windows / Linux libraries
+    OWN_ROOTS += [os.path.expanduser(r) for r in ("~/Videos", "~/Pictures")]
 
 
 def guess_kind(path):
@@ -321,7 +324,7 @@ def plate_stats(path, n=12, cache=True):
     side = path + ".gradestats.json"
     key = f"{os.path.getsize(path)}:{os.path.getmtime(path):.0f}"
     if cache and os.path.exists(side):
-        j = json.load(open(side))
+        j = json.load(open(side, encoding="utf-8"))
         if j.get("key") == key:
             return j["stats"]
     info = probe(path)
@@ -331,10 +334,17 @@ def plate_stats(path, n=12, cache=True):
     st = median_stats([frame_stats(_bgr8(hdr_to_sdr(f, tr) if tr else f)) for f in fr])
     if cache:
         try:
-            json.dump({"key": key, "stats": st}, open(side, "w"))
+            json.dump({"key": key, "stats": st}, open(side, "w", encoding="utf-8"))
         except OSError:
             pass
     return st
+
+
+def filter_path(p):
+    """A file path as an ffmpeg filter argument: unchanged off Windows; on Windows quoted and escaped (a drive colon would end the option)."""
+    if sys.platform != "win32":
+        return p
+    return "'" + str(p).replace("\\", "/").replace(":", "\\:").replace("'", "\\'").replace(",", "\\,") + "'"
 
 
 def sdr_vf(src, cube):
@@ -344,7 +354,7 @@ def sdr_vf(src, cube):
     if not tr:
         return ""
     write_cube(cube, dict(IDENT), tr)
-    return (f"scale=in_color_matrix=bt2020:flags={SCALE_FLAGS},format=rgb48le,lut3d=file={cube}:interp=tetrahedral,"
+    return (f"scale=in_color_matrix=bt2020:flags={SCALE_FLAGS},format=rgb48le,lut3d=file={filter_path(cube)}:interp=tetrahedral,"
             f"scale=out_color_matrix=bt709:out_range=tv:flags={SCALE_FLAGS},format=yuv420p,"
             f"setparams=color_primaries=bt709:color_trc=bt709:colorspace=bt709:range=tv")   # frame tags win over -color_trc
 

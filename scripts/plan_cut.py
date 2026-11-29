@@ -66,8 +66,8 @@ def main():
     P = os.path.abspath(A.project)
     outp = A.out or os.path.join(P, "build", "plan.json")
     if A.where:
-        return where(json.load(open(outp)), A.where)
-    cut = json.load(open(os.path.join(P, "cut.json")))
+        return where(json.load(open(outp, encoding="utf-8")), A.where)
+    cut = json.load(open(os.path.join(P, "cut.json"), encoding="utf-8"))
     audio = A.audio or first(P, "build/voice-clean.wav", "build/full.wav") or sys.exit("no audio: pass --audio")
     fsp = A.facescan or first(P, "build/facescan.json", "build/facescan_raw.json")
     wp = A.words or first(P, "build/islands.json", "build/words_raw.json")
@@ -78,7 +78,7 @@ def main():
     db = 20 * np.log10(np.sqrt(np.convolve(x ** 2, np.ones(hop * 2) / (hop * 2), "same"))[::hop] + 1e-9)
     floor = np.percentile(db, 8)
     TH = floor + 14
-    F = json.load(open(fsp)) if fsp else []
+    F = json.load(open(fsp, encoding="utf-8")) if fsp else []
     if not F: print("no facescan: no face pull-in, blink-safe edges or off-lens windows")
     FT, V = matrix(F) if F else (np.zeros(0), np.zeros((0, 8)))
     W = load_words(wp) if wp else []
@@ -285,7 +285,7 @@ def main():
 
     os.makedirs(os.path.dirname(os.path.abspath(outp)), exist_ok=True)
     json.dump({"pieces": plan, "cover": cover, "keep": keep, "total": round(E, 3), "floor_db": round(float(floor), 1), "audio": os.path.abspath(audio)},
-              open(outp, "w"), ensure_ascii=False, indent=1)
+              open(outp, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     print(f"{len(plan)} pieces, {E:.2f} s (noise floor {floor:.1f} dB, speech threshold {TH:.1f}) -> {outp}")
     for p in plan:
         flag = f"  !! {len(p['bad_inside'])} flagged frames inside: {sorted(set(n for _, n in p['bad_inside']))} first@{p['bad_inside'][0][0]}" if p["bad_inside"] else ""

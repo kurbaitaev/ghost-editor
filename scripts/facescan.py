@@ -111,7 +111,7 @@ def main():
         for r, k in zip(rows, idx):
             if k < len(pts): r[0] = round(pts[k], 4)
         print(f"true frame times from {a.pts}: drift at the last frame {pts[-1] - (len(pts) - 1) / 30:+.3f} s vs index/30")
-    json.dump(rows, open(a.out, "w"))
+    json.dump(rows, open(a.out, "w", encoding="utf-8"))
     print(f"{len(rows)} frames -> {a.out}")
 
 

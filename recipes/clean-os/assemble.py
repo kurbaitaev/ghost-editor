@@ -37,7 +37,7 @@ ap.add_argument("--alt", action="store_true", help="also build assets/alt.mp4 (w
 ap.add_argument("--facescan", help="facescan.py rows for the tight crop centre (default build/facescan.json)")
 A = ap.parse_args()
 HERE = os.path.abspath(A.project)
-C = json.load(open(os.path.join(HERE, "cut.json")))
+C = json.load(open(os.path.join(HERE, "cut.json"), encoding="utf-8"))
 SRC = os.path.expanduser(C["source"])
 PLAN = json.load(open(os.path.join(HERE, A.plan))) if A.plan else None
 DF = os.path.join(HERE, os.path.expanduser(C["denoised"])) if C.get("denoised") else (PLAN or {}).get("audio") or sys.exit("cut.json needs \"denoised\"")
@@ -67,9 +67,9 @@ for k in range(1, len(SEGS)):
         sys.exit(f"piece {k} ({SEGS[k][4]}) starts at {SEGS[k][2]:.3f} before piece {k - 1} ends ({SEGS[k - 1][3]:.3f}): the select-based "
                  "decode keeps source order, so pieces must run forward in the recording")
 _wh = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height", "-of", "json", SRC],
-                     capture_output=True, text=True).stdout
+                     capture_output=True, text=True, encoding="utf-8", errors="replace").stdout
 W4, H4 = (lambda s: (s["width"], s["height"]))(json.loads(_wh)["streams"][0])
-rot = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream_side_data=rotation", "-of", "csv=p=0", SRC], capture_output=True, text=True).stdout
+rot = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream_side_data=rotation", "-of", "csv=p=0", SRC], capture_output=True, text=True, encoding="utf-8", errors="replace").stdout
 if any(r.strip(", ") in ("90", "-90", "270", "-270") for r in rot.split()):
     W4, H4 = H4, W4
 TW, TH = int(W4 / C.get("tight", 1.6)) // 2 * 2, int(H4 / C.get("tight", 1.6)) // 2 * 2
@@ -152,12 +152,12 @@ for i, (a, b, *_) in enumerate(SEGS):
          f"afade=t=in:d=0.015,afade=t=out:st={d - 0.015:.6f}:d=0.015", "-ar", str(SR), "-ac", "1", p])
     parts.append(p)
 lst = os.path.join(HERE, "build/segs/v.txt")
-open(lst, "w").write("".join(f"file '{p}'\n" for p in parts))
+open(lst, "w", encoding="utf-8").write("".join(f"file '{p}'\n" for p in parts))
 raw = os.path.join(HERE, "build/voice_raw.wav")
 run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", lst, "-af",
      "highpass=f=70,equalizer=f=180:t=q:w=1.2:g=2.5,equalizer=f=3200:t=q:w=1.5:g=1", raw])
 m = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", raw, "-af", "loudnorm=I=-16:TP=-1.5:LRA=11:print_format=json", "-f", "null", "-"],
-                   capture_output=True, text=True).stderr
+                   capture_output=True, text=True, encoding="utf-8", errors="replace").stderr
 j = json.loads(m[m.rindex("{"):m.rindex("}") + 1])
 run(["ffmpeg", "-v", "error", "-y", "-i", raw, "-af",
      f"loudnorm=I=-16:TP=-1.5:LRA=11:measured_I={j['input_i']}:measured_TP={j['input_tp']}:measured_LRA={j['input_lra']}:measured_thresh={j['input_thresh']}:offset={j['target_offset']}:linear=true,aresample=48000",
@@ -171,18 +171,18 @@ for i, (a, b, va, vb, note, same) in enumerate(SEGS):
                "frames": FRAMES[i], "note": note, "va": round(va, 4), "vb": round(vb, 4), "vstart": round(starts[i] / FPS, 4),
                "same": same, "shot": "tight" if SHOT[i] else "wide"})
     acc += FRAMES[i]
-json.dump(mp, open(os.path.join(HERE, "build/edl_map.json"), "w"), ensure_ascii=False, indent=1)
+json.dump(mp, open(os.path.join(HERE, "build/edl_map.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 
 
 # --- check: the picture and the voice have the same length (the lip-sync regression check)
 def frames(f):
     r = subprocess.run(["ffprobe", "-v", "error", "-count_packets", "-select_streams", "v:0", "-show_entries", "stream=nb_read_packets",
-                        "-of", "csv=p=0", f], capture_output=True, text=True).stdout.strip()
+                        "-of", "csv=p=0", f], capture_output=True, text=True, encoding="utf-8", errors="replace").stdout.strip()
     return int(r or 0)
 
 
 vdur = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", os.path.join(HERE, "assets/voice.wav")],
-                            capture_output=True, text=True).stdout)
+                            capture_output=True, text=True, encoding="utf-8", errors="replace").stdout)
 bad = []
 for name in FRAMINGS:
     nf = frames(os.path.join(HERE, f"assets/{name}.mp4"))

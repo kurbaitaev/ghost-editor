@@ -108,11 +108,16 @@ def transcribe(src, model, lang, backend="whisper", mlx_model=MLX_MODEL):
                "--no_speech_threshold", "0.6", "--compression_ratio_threshold", "2.2", "--hallucination_silence_threshold", "1.0"]
         if lang:
             cmd += ["--language", lang]
-        subprocess.run(cmd, check=True, stdout=subprocess.DEVNULL)
-        return json.load(open(os.path.join(td, "audio.json")))
+        if sys.platform == "win32":  # whisper prints the transcript; a cp1252 console can't encode most languages -> UTF-8 mode, no printing
+            subprocess.run(cmd + ["--verbose", "False"], check=True, stdout=subprocess.DEVNULL, env={**os.environ, "PYTHONUTF8": "1"})
+        else:
+            subprocess.run(cmd, check=True, stdout=subprocess.DEVNULL)
+        return json.load(open(os.path.join(td, "audio.json"), encoding="utf-8"))
 
 
 def main():
+    if sys.platform == "win32":
+        sys.stdout.reconfigure(encoding="utf-8", errors="replace")  # the take table is in the speaker's language
     ap = argparse.ArgumentParser()
     ap.add_argument("src")
     ap.add_argument("--out", required=True)
@@ -124,9 +129,9 @@ def main():
     a = ap.parse_args()
     if a.backend == "mlx" and not a.raw and not ensure_mlx(__file__):
         sys.exit(f"--backend mlx: no mlx_whisper in this python or {MLXW_PY} (set MLXW_PY)")
-    data = json.load(open(a.raw)) if a.raw else transcribe(a.src, a.model, a.lang, a.backend, a.mlx_model)
+    data = json.load(open(a.raw, encoding="utf-8")) if a.raw else transcribe(a.src, a.model, a.lang, a.backend, a.mlx_model)
     os.makedirs(os.path.dirname(os.path.abspath(a.out)), exist_ok=True)
-    json.dump(data, open(a.out, "w"))
+    json.dump(data, open(a.out, "w", encoding="utf-8"))
     print("\n  start    end   gap  text   (original seconds; * = restart marker)")
     prev = 0.0
     for s in data["segments"]:

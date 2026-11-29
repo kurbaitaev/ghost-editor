@@ -9,15 +9,20 @@ or one machine on two days, render the same reel differently, and a release whos
 
 Importing this also points HyperFrames at scripts/hf_ffmpeg.sh (HYPERFRAMES_FFMPEG_PATH, unless already set), which
 fixes the audio mix's input order so the same reel gets the same audio on every render (why: hf_mix_order.py).
+Not on Windows: a .sh cannot be spawned there, so HyperFrames runs the ffmpeg on PATH (the mix order is not fixed).
 """
 import os
+import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 FILE = os.path.join(HERE, "HF_VERSION")
 PINNED = open(FILE).read().strip()
 VERSION = os.environ.get("HF_VERSION") or PINNED
-os.environ.setdefault("HYPERFRAMES_FFMPEG_PATH", os.path.join(HERE, "hf_ffmpeg.sh"))
+sys.path.insert(0, os.path.join(HERE, "lib"))
+from plat import WIN, tool  # noqa: E402
+if not WIN:
+    os.environ.setdefault("HYPERFRAMES_FFMPEG_PATH", os.path.join(HERE, "hf_ffmpeg.sh"))
 
 
 def hf(*args):
-    return ["npx", "-y", f"hyperframes@{VERSION}", *args]
+    return [tool("npx"), "-y", f"hyperframes@{VERSION}", *args]

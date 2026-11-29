@@ -84,7 +84,7 @@ Plus one-word presets: `clean`, `editorial`, `meme`, `cinematic`, `launch`, `kin
 <summary><b>What you need</b></summary>
 
 - [Claude Code](https://claude.com/claude-code) on a paid Claude plan. ghost-editor itself is free.
-- A Mac with Apple silicon. Linux and Intel Macs are untested.
+- A Mac with Apple silicon. Windows 10/11 is a community port that has not been run on Windows since v0.3.0 (run the shell steps from Git Bash; see [docs/INSTALL.md](docs/INSTALL.md#windows)). Linux and Intel Macs are untested.
 - About 4 GB of disk; the install sets up ffmpeg, Node, Python, Whisper and OpenCV.
 - A free [Gemini API key](https://aistudio.google.com/apikey) for the B-roll check (the frames it checks go to Google). Without it, that check is skipped.
 - An ElevenLabs key, only for the explainer's narrator.
