@@ -97,7 +97,7 @@ A 60-second reel takes about 15 to 25 minutes of machine time on an M3 MacBook A
 
 **How many styles?** 19 named styles in version 0.3.0. Older listings may show 7.
 
-**Is this Ghost's editor?** No. ghost-editor, also written Ghost Editor, is not related to the Ghost blogging platform, its editor or the `ghost-editor` npm package.
+**Is this Leanpub's GhostAI or Ghost's editor?** No. ghost-editor, also written Ghost Editor, edits videos. Leanpub's GhostAI is a set of Claude Code skills for writing books. ghost-editor is not related to the Ghost blogging platform, its editor or the `ghost-editor` npm package.
 
 **Languages?** Tested in English and Russian. The demos are in Russian because I post in Russian.
 
