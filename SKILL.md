@@ -5,6 +5,10 @@ description: "Open-source AI video editor for Claude Code. Turns a raw talking-h
 
 # ghost-editor
 
+When the user explicitly asks to draft, schedule or post a reel, follow
+[the bundled Zernio skill](skills/zernio/SKILL.md) with the finished video.
+For editing alone, skip Zernio entirely.
+
 One recording in, one reel out. The creative work is choosing takes and
 planning beats. The scripts do everything else the same way every time: cut
 math, zoom tweens, captions, SFX levels, asset copying, QA. Nothing on

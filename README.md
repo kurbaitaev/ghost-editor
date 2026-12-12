@@ -35,6 +35,15 @@ Same raw recording. The human edit on the left, ghost-editor on the right.
 
 https://github.com/user-attachments/assets/312f6910-a8a0-4424-9dd4-612cd079a2e7
 
+## Publish a reel
+
+Publish or schedule finished reels on Instagram, TikTok or YouTube Shorts with [Zernio](https://zernio.link/magomed-kurbaitaev).
+Your first two connected social accounts are free. No credit card required. [Pricing](https://zernio.com/pricing)
+
+This is a referral link. The project may earn a commission if you upgrade.
+
+[Connect Zernio](https://docs.zernio.com/mcp) once, then ask Ghost Editor to schedule your finished reel. Editing works without it. [Publishing skill](skills/zernio/SKILL.md)
+
 ## Install
 
 Paste into [Claude Code](https://claude.com/claude-code) or [Codex](https://openai.com/codex) on your Mac:

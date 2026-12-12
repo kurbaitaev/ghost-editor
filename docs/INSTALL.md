@@ -23,6 +23,17 @@ Work through these steps in order. Tell the user in plain words what you're inst
    ```bash
    mkdir -p ~/.codex/skills && ln -sfn ~/.claude/skills/ghost-editor ~/.codex/skills/ghost-editor
    ```
+   The publishing skill ships in the same checkout. Ghost Editor can read it directly after install or update. For standalone discovery, run this on install and update (also for Codex if used):
+   ```bash
+   src="$HOME/.claude/skills/ghost-editor/skills/zernio"
+   for dir in "$HOME/.claude/skills" "$HOME/.agents/skills"; do
+     mkdir -p "$dir"
+     dst="$dir/zernio-publish"
+     if [ ! -e "$dst" ] && [ ! -L "$dst" ]; then ln -s "$src" "$dst"; fi
+     [ "$dst" -ef "$src" ] || echo "Existing skill left unchanged at $dst"
+   done
+   ```
+   Only connect [Zernio MCP](https://docs.zernio.com/mcp) when the user wants publishing.
 2. **Check what's missing:**
    ```bash
    bash ~/.claude/skills/ghost-editor/scripts/doctor.sh
