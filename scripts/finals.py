@@ -315,6 +315,7 @@ def qa(r):
     cmd += ["--style", r["recipe"]] if r.get("recipe") else []
     run(cmd, os.path.join(r["out"], f"{r['name']}.qa.log"))
     print(f"QA {r['name']} | " + (summary(rep) if current(rep, f) else f"QA did not finish (see {r['name']}.qa.log)"))
+    print(f"post it: say \"post/schedule this reel\" (Zernio; dry run first: python3 {os.path.join(HERE, 'publish_prep.py')} \"{f}\")")
 
 
 def current(rep, f):

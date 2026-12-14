@@ -42,6 +42,10 @@ Your first two connected social accounts are free. No credit card required. [Pri
 
 [Connect Zernio](https://docs.zernio.com/mcp) once, then ask Ghost Editor to schedule your finished reel. Editing works without it. [Publishing skill](skills/zernio/SKILL.md)
 
+> Post my finished reel to Instagram and TikTok tomorrow at 10 AM. Show me the preview first.
+
+It runs a dry run first, shows you the file, accounts, caption and time, and posts only after your yes.
+
 ## Install
 
 Paste into [Claude Code](https://claude.com/claude-code) or [Codex](https://openai.com/codex) on your Mac:
@@ -51,6 +55,14 @@ Install the ghost-editor skill: clone https://github.com/kurbaitaev/ghost-editor
 ```
 
 It installs on your own computer, so the ChatGPT and Claude chat apps can't do it: they can't reach your Mac.
+
+Already installed? Update to the latest version (your own edits stay):
+
+```bash
+git -C ~/.claude/skills/ghost-editor pull --ff-only && bash ~/.claude/skills/ghost-editor/scripts/link_skills.sh
+```
+
+Then start a new session. From v0.4.1 on, Ghost Editor tells you when a newer version is out.
 
 Then:
 

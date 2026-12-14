@@ -23,17 +23,11 @@ Work through these steps in order. Tell the user in plain words what you're inst
    ```bash
    mkdir -p ~/.codex/skills && ln -sfn ~/.claude/skills/ghost-editor ~/.codex/skills/ghost-editor
    ```
-   The publishing skill ships in the same checkout. Ghost Editor can read it directly after install or update. For standalone discovery, run this on install and update (also for Codex if used):
+   Then make the publishing skill visible to Claude Code and Codex (safe to run again; it also links the Codex folder):
    ```bash
-   src="$HOME/.claude/skills/ghost-editor/skills/zernio"
-   for dir in "$HOME/.claude/skills" "$HOME/.agents/skills"; do
-     mkdir -p "$dir"
-     dst="$dir/zernio-publish"
-     if [ ! -e "$dst" ] && [ ! -L "$dst" ]; then ln -s "$src" "$dst"; fi
-     [ "$dst" -ef "$src" ] || echo "Existing skill left unchanged at $dst"
-   done
+   bash ~/.claude/skills/ghost-editor/scripts/link_skills.sh
    ```
-   Only connect [Zernio MCP](https://docs.zernio.com/mcp) when the user wants publishing.
+   Only connect [Zernio MCP](https://docs.zernio.com/mcp/setup) when the user wants publishing.
 2. **Check what's missing:**
    ```bash
    bash ~/.claude/skills/ghost-editor/scripts/doctor.sh
@@ -115,3 +109,21 @@ python3 scripts/library_restore.py
 ```
 
 **Other agents.** It is built and tested with Claude Code; Codex is covered above but less tested. Any other agent that reads Agent Skills: clone or symlink the folder into that agent's skills directory. Any other agent: tell it "Follow `<path>/ghost-editor/SKILL.md` to edit this recording." Every step is a plain shell command.
+
+---
+
+## Updating
+
+Paste into Claude Code or Codex:
+
+> Update ghost-editor: run `bash ~/.claude/skills/ghost-editor/scripts/update.sh`
+
+It pulls the latest version from GitHub (your own edits stay), refreshes the skill links, and says which version you
+are on. Start a new session afterwards so the agent loads the new instructions. Ghost Editor also checks once per
+session and tells you when an update is out (`scripts/update_check.sh`).
+
+Older checkouts (before v0.4.1) have no `update.sh` yet. For those, run:
+
+```bash
+git -C ~/.claude/skills/ghost-editor pull --ff-only && bash ~/.claude/skills/ghost-editor/scripts/link_skills.sh
+```

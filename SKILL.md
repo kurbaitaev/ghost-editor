@@ -1,13 +1,18 @@
 ---
 name: ghost-editor
-description: "Open-source AI video editor for Claude Code. Turns a raw talking-head phone recording (retakes, pauses, false starts) into a finished vertical 1080x1920 reel for Instagram, TikTok or Shorts: the best take of each sentence, pause trimming, word-timed captions that never cover the face, motion scenes on the spoken word, sound effects mixed against the voice and checked B-roll. Use when the user hands over a talking-head video and says \"edit this\", \"make a reel\", \"make it look like this video\", \"add captions/sound effects\", \"pick the best takes\", \"remove the pauses\", asks for a re-cut, or names a style. 19 named styles (recipes/, docs/PLAYBOOK.md): Clean OS, Seoul list, RESULT, Face RESULT, stan style, vector explainer, POV montage, Whiteboard, Kinetic doc, Step Deck, Product page, Tactile paper, Caption News, News Package, Telestrator, Halftone Dossier, Swiss Grid, Data Story, Hologram HUD. One-word presets: clean, editorial, meme, cinematic, launch, kinetic, pop. Not for landscape screen recordings."
+description: "Open-source AI video editor for Claude Code. Turns a raw talking-head phone recording (retakes, pauses, false starts) into a finished vertical 1080x1920 reel for Instagram, TikTok or Shorts: the best take of each sentence, pause trimming, word-timed captions that never cover the face, motion scenes on the spoken word, sound effects mixed against the voice and checked B-roll. Use when the user hands over a talking-head video and says \"edit this\", \"make a reel\", \"make it look like this video\", \"add captions/sound effects\", \"pick the best takes\", \"remove the pauses\", asks for a re-cut, or names a style. 19 named styles (recipes/, docs/PLAYBOOK.md): Clean OS, Seoul list, RESULT, Face RESULT, stan style, vector explainer, POV montage, Whiteboard, Kinetic doc, Step Deck, Product page, Tactile paper, Caption News, News Package, Telestrator, Halftone Dossier, Swiss Grid, Data Story, Hologram HUD. One-word presets: clean, editorial, meme, cinematic, launch, kinetic, pop. Also posts, schedules or drafts the finished reel on Instagram, TikTok or YouTube Shorts through Zernio (\"post this video\", \"schedule it\", \"выложи\", \"опубликуй\"). Not for landscape screen recordings."
 ---
 
 # ghost-editor
 
-When the user explicitly asks to draft, schedule or post a reel, follow
-[the bundled Zernio skill](skills/zernio/SKILL.md) with the finished video.
-For editing alone, skip Zernio entirely.
+**Posting.** When the user asks to post, publish, schedule or draft a video or reel ("post this video", "schedule it
+for tomorrow", "выложи", "опубликуй", "запланируй"), follow [the bundled Zernio skill](skills/zernio/SKILL.md) with
+the finished video, also for a reel edited elsewhere. It starts with a dry run that sends nothing
+(`scripts/publish_prep.py`) and posts only after the user's yes on the preview. For editing alone, skip Zernio.
+
+**Updates.** Once per session, before the first job, run `bash ~/.claude/skills/ghost-editor/scripts/update_check.sh`
+(silent when current). If it prints a line, tell the user; `scripts/update.sh` updates when they agree.
+
 
 One recording in, one reel out. The creative work is choosing takes and
 planning beats. The scripts do everything else the same way every time: cut
