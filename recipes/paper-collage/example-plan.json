@@ -1,0 +1,67 @@
+{
+ "title": "Why small teams ship faster",
+ "fixes": {},
+ "hook": {
+  "label": "Big team, slow launch?",
+  "promise": "Small teams ship faster",
+  "promise_at": "small-0.15",
+  "until": "post-0.08",
+  "captions_from": "and"
+ },
+ "thread": {
+  "hook": [[70, 1880], [210, 1770], [320, 1840], [450, 1720], [580, 1800], [720, 1700], [840, 1760], [1000, 1660]],
+  "finale": [[80, 1880], [440, 1700], [170, 1500], [580, 1330], [300, 1150], [660, 990], [420, 840], [524, 672]]
+ },
+ "scenes": [
+  {
+   "id": "f1", "type": "phone", "from": "post-0.04", "to": "keep-0.1",
+   "post": "Only 4 kinds of teams will keep shipping:",
+   "views_from": 3000, "views_to": 2400000, "views_at": "viral",
+   "big": {"text": "4", "at": "four"},
+   "tag": {"text": "kinds of teams", "at": "four"}
+  },
+  {
+   "id": "k1", "type": "circles", "from": "designers-0.1", "to": "especially-0.1",
+   "left": {"text": "CODE", "at": "code", "color": "blue"},
+   "right": {"text": "SELL", "at": "sell", "color": "yellow"},
+   "swap": {"text": "PRODUCT", "at": "beat"}
+  },
+  {
+   "id": "f2", "type": "plate", "from": "startups-0.1", "to": "^direction+0.5",
+   "plate": "assets/collage/plate_startups.jpg",
+   "title": {"text": "Startups", "at": "startups"},
+   "marker": {"kind": "arrows", "at": "every", "center": [540, 990], "count": 8, "r0": 230, "r1": 430}
+  },
+  {
+   "id": "k2", "type": "list", "from": "today-0.06", "to": "^skills+0.1",
+   "title": {"text": "SMALL TEAM, FIVE JOBS", "at": "five"},
+   "items": [
+    {"text": "design", "at": "design"}, {"text": "code", "at": "code"}, {"text": "support", "at": "support"},
+    {"text": "sales", "at": "sales"}, {"text": "ops", "at": "ops"}
+   ],
+   "foot": {"text": "new skills", "at": "new"}
+  },
+  {
+   "id": "f3", "type": "finale", "from": "path-0.2", "to": "^result",
+   "plate": "assets/collage/plate_mountain.jpg",
+   "start_label": {"text": "the crooked path", "at": "crooked"},
+   "summit_label": {"text": "best result", "at": "best"}
+  }
+ ],
+ "keywords": [
+  {
+   "from": "number-0.1", "to": "because-0.1",
+   "items": [
+    {"text": "#1", "at": "number", "x": 120, "y": 240, "kind": "black", "rot": -2},
+    {"text": "small teams", "at": "small", "x": 330, "y": 230, "kind": "paper", "rot": 1.5}
+   ]
+  }
+ ],
+ "zooms": [
+  {"at": "small#2", "until": "because"},
+  {"at": "stay", "until": "^ship#2"}
+ ],
+ "caption_breaks": {
+  "person adds a line of talk": ["person adds", "a line of talk"]
+ }
+}

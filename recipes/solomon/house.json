@@ -1,0 +1,39 @@
+{
+ "about": "Solomon house look (fixed: one house look per style, new components every reel).",
+ "layout": "the face full screen 100 % of the time, as shot; one picture box low left (x 80, y 1180, 340x390, below the chin); one caption word right of the box (x 470, y 1375); nothing else on screen",
+ "type": {
+  "captions": "Helvetica Neue 72, white, lowercase, no punctuation, one word, \\pos(470,1375), outline 2 at 39 % black + shadow 2 at 47 % black; hard in/out, held across gaps < 0.3 s",
+  "display": "none: no cards, no titles"
+ },
+ "palette": {
+  "caption": "#FFFFFF",
+  "outline": "#000000 (alpha 0x64)"
+ },
+ "insert_frame": [
+  "picture fitted whole into the box (no crop, no border, no shadow, no motion); hard cut in and out"
+ ],
+ "sound": "voice -16 LUFS + limiter (0.84); optional flat instrumental bed 18 LU under the voice, no ducking, 0.12 s fade at the end; no SFX; master two-pass -14 LUFS / -1.5 dBTP",
+ "film": "the face as shot: no grade, no filter",
+ "vary_per_reel": [
+  "the pictures (never reuse one: catalog.json pictures_used)",
+  "the optional music bed (quiet ambient guitar / piano, rotate)"
+ ],
+ "kept": [],
+ "tolerance": {
+  "L": 8.0,
+  "wb_b": 5.0,
+  "wb_a": 4.0,
+  "sat": [
+   0.85,
+   1.15
+  ],
+  "contrast": [
+   0.85,
+   1.15
+  ]
+ },
+ "grade_rule": "none: the footage stays as shot; inserts are conformed to it",
+ "components_rule": "the house look is the type, captions, accents, insert framing and the face as shot; the pictures are NEW every reel (catalog.json pictures_used)",
+ "pictures": "captioned reaction pictures + animals in human situations, 1-3 s each, a picture on frame 1, 1-2 empty-box resets, none in the last 0.4 s; no swear words, nothing people-rules.json excludes, no posed stock",
+ "builder": "recipes/solomon/solomon.py (plain ffmpeg + libass; not HyperFrames)"
+}

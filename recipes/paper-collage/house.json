@@ -1,0 +1,51 @@
+{
+ "about": "paper collage house look (fixed). The speaker's plate is never graded; the collage pictures carry the look.",
+ "palette": {
+  "paper": "#F4EDDC",
+  "paper_bg": "#EFE6D2",
+  "ink": "#161514",
+  "black_label": "#1B1A18",
+  "yellow": "#F6C92B",
+  "red_marker": "#D8432F",
+  "sun": "#F2B21E",
+  "blue": "#2F8FE8"
+ },
+ "type": {
+  "labels": "PT Serif Bold (recipes/paper-collage/fonts, SIL OFL) on torn paper / black / yellow labels",
+  "numbers": "red #D8432F inside labels; the giant number in Playfair 900 with lining figures (font-variant-numeric: lining-nums)",
+  "captions": "house: bold sans 56 px (Inter 700 in collage.py), white, black outline 8 px stroke (4 px visible), 2 px shadow, top 1548",
+  "never": "outlined text over pictures; negative letter-spacing; a second display family"
+ },
+ "label_kinds": [
+  "paper (ink on cream, paper texture multiply .35)",
+  "black (cream text)",
+  "yellow (ink)"
+ ],
+ "art": {
+  "plates": "19th-century engravings on warm off-white paper, Gemini 2K 9:16 (tools/gen_elements.py + tools/engraving_plate.py plate)",
+  "props": "engraving cut-outs with a thin cream edge (tools/engraving_plate.py cutout); photo objects only through key_sticker.py and only if no engraving exists",
+  "marker": "red dashed or solid strokes, 10-12 px, drawn on (pathLength 1000, stepped ease)",
+  "phone": "flat CSS phone (dark bezel, cream sticker edge), real text on its screen"
+ },
+ "motion": {
+  "objects": "stop-motion 12 fps steps (stepE), slaps in 3 steps from scale 1.06-1.1",
+  "camera": "slow push 1.03-1.06 per scene",
+  "talking_shots": "snap zooms 1.08 (2 frames in, cut back), 2-3 per minute",
+  "cuts": "hard cuts between the plate and the scenes"
+ },
+ "insert_frame": [
+  "full-screen scene (<= 25 % of the reel)",
+  "cut-out scene: the matte over a paper backdrop",
+  "one label at a time over the top of the plate"
+ ],
+ "sound": "voice only unless asked",
+ "vary_per_reel": [
+  "the thread device",
+  "every picture and plate (new prompts)",
+  "scene layouts",
+  "the cut-out backdrop device",
+  "the hook labels' words"
+ ],
+ "grade_rule": "none: the speaker's footage stays as shot",
+ "components_rule": "new components every reel (scripts/components.py plan / check / record, catalog.json)"
+}

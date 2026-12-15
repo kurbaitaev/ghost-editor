@@ -1,0 +1,40 @@
+{
+ "name": "Why advice fails - Solomon",
+ "talk": "talk.mp4",
+ "words": "words.json",
+ "pictures": [
+  [
+   "b01",
+   0,
+   0,
+   1400
+  ],
+  [
+   "b02",
+   0,
+   1400,
+   3200
+  ],
+  [
+   "b03",
+   1,
+   3200,
+   5000
+  ],
+  [
+   "b04",
+   0,
+   6200,
+   8400
+  ],
+  [
+   "b05",
+   2,
+   8400,
+   10600
+  ]
+ ],
+ "fixes": {},
+ "keep_case": [],
+ "music": null
+}

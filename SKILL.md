@@ -1,6 +1,6 @@
 ---
 name: ghost-editor
-description: "Open-source AI video editor for Claude Code. Turns a raw talking-head phone recording into a finished vertical 1080x1920 reel for Instagram, TikTok or Shorts: the best take of each sentence, pause trimming, word-timed captions that never cover the face, motion scenes on the spoken word, sound effects mixed against the voice and checked B-roll. Use for \"edit this\", \"make a reel\", \"make it look like this video\", \"add captions\", \"pick the best takes\", \"remove the pauses\", a re-cut or a named style. 19 named styles (recipes/, docs/PLAYBOOK.md): Clean OS, Seoul list, RESULT, Face RESULT, stan style, vector explainer, POV montage, Whiteboard, Kinetic doc, Step Deck, Product page, Tactile paper, Caption News, News Package, Telestrator, Halftone Dossier, Swiss Grid, Data Story, Hologram HUD. Presets: clean, editorial, meme, cinematic, launch, kinetic, pop. Also posts or schedules the reel on Instagram, TikTok or YouTube Shorts via Zernio (\"post this video\", \"выложи\"). Not for landscape screen recordings."
+description: "Open-source AI video editor for Claude Code. Turns a raw talking-head phone take into a finished vertical 1080x1920 reel for Instagram, TikTok or Shorts: the best take of each sentence, pause trimming, word-timed captions that never cover the face, motion scenes on the spoken word, sound effects and checked B-roll. Use for \"edit this\", \"make a reel\", \"make it look like this video\", \"add captions\", \"pick the best takes\", \"remove the pauses\", a re-cut or a named style. 21 named styles (recipes/, docs/PLAYBOOK.md): Clean OS, Seoul list, RESULT, Face RESULT, stan style, vector explainer, POV montage, Whiteboard, Kinetic doc, Step Deck, Product page, Tactile paper, Caption News, News Package, Telestrator, Halftone Dossier, Swiss Grid, Data Story, Hologram HUD, Paper collage, Solomon. Presets: clean, editorial, meme, cinematic, launch, kinetic, pop. Also posts or schedules the reel on Instagram, TikTok or YouTube Shorts via Zernio (\"post this video\", \"выложи\"). Not for landscape screen recordings."
 ---
 
 # ghost-editor
@@ -216,6 +216,15 @@ One-word presets: `clean`, `editorial`, `meme`, `cinematic`, `launch`, `kinetic`
 - `recipes/hologram-hud/`, **Hologram HUD**: the thing the speaker talks about is scanned into a glowing wireframe,
   target boxes lock onto its parts and values roll in, cut against the face as shot, never over it; ported from
   lemo-opuscar (MIT). Call: "Hologram HUD", "hologram scan". Read its SYSTEM.md first.
+- `recipes/paper-collage/`, **Paper collage**: the speaker full screen as shot; on the few lines that carry the
+  argument the frame becomes ONE literal vintage paper-and-engraving illustration of that line (torn PT Serif labels,
+  a red marker device, a slow push), and one red dashed thread runs from the hook to the finale. Built by
+  `collage.py` from a `collage.json` plan. Call: "Paper collage", "vintage collage", "collage style". Read its
+  SYSTEM.md first.
+- `recipes/solomon/`, **Solomon**: the speaker's face full screen the whole time, one lowercase word at a time under
+  the chin, and a small picture box low on the left that swaps a captioned reaction picture every 1-3 s on the line
+  it reacts to; plain ffmpeg, no HyperFrames. Call: "Solomon", "Solomon style", "pictures in a box". Read its
+  SYSTEM.md first.
 The visual inventory of every style (playing loops, soundboard, rules) is docs/PLAYBOOK.md.
 **Check the style's prerequisite before planning** (references/broll.md section 6): stan style needs real screen
 recordings, cinematic needs one consistent world of footage. If it is missing, say what is missing and propose another

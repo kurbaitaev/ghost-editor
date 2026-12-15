@@ -1,0 +1,9 @@
+{
+ "reels": {},
+ "elements": [],
+ "history": [],
+ "projects": {},
+ "ideas_not_built_yet": [],
+ "_about_components": "2026-11-08: kind = hook / scene / prop / frame / transition / outro (new every reel) or emphasis / signature / house (may stay); sig = regexes (a LIST) on the built index.html; history = reels in order; projects = where each reel's index.html is. scripts/components.py reads and writes this file.",
+ "pictures_used": {}
+}

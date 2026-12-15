@@ -1,0 +1,117 @@
+{
+ "elements": [
+  {
+   "id": "hook-thread-zigzag",
+   "kind": "hook",
+   "slot": "P1",
+   "desc": "red dashed zigzag drawn across the bottom of the plate under the hook labels",
+   "sig": [
+    "id=\"zz0\""
+   ],
+   "reels": [],
+   "where": "collage.py: thread.hook"
+  },
+  {
+   "id": "hook-paper-plus-yellow-label",
+   "kind": "hook",
+   "slot": "P1",
+   "desc": "challenge on a torn paper label + promise on a yellow label over the top of the frame",
+   "sig": [
+    "id=\"hk1\""
+   ],
+   "reels": [],
+   "where": "collage.py: hook"
+  },
+  {
+   "id": "phone-post-views-copies",
+   "kind": "scene",
+   "slot": "P2",
+   "desc": "flat phone with a post (real text), views rolling up, paper copies spreading behind it",
+   "sig": [
+    "class=\"phone\""
+   ],
+   "reels": [],
+   "where": "collage.py: scene type phone"
+  },
+  {
+   "id": "giant-lining-number",
+   "kind": "emphasis",
+   "slot": "P2",
+   "desc": "giant red Playfair number slammed over the phone edge + a black label completing the phrase",
+   "sig": [
+    "class=\"big4\""
+   ],
+   "reels": [],
+   "where": "collage.py: scene type phone: big, tag"
+  },
+  {
+   "id": "keyword-black-plus-paper-label",
+   "kind": "emphasis",
+   "slot": "P3",
+   "desc": "a black tag + the term on a paper label over the top of the plate",
+   "sig": [
+    "class=\"lb black\"[^>]*>.*lb paper"
+   ],
+   "reels": [],
+   "where": "collage.py: keywords"
+  },
+  {
+   "id": "cutout-overlap-circles",
+   "kind": "frame",
+   "slot": "P4",
+   "desc": "the matte on cream paper in the overlap of two paper circles, labels above",
+   "sig": [
+    "class=\"pcirc\""
+   ],
+   "reels": [],
+   "where": "collage.py: scene type circles"
+  },
+  {
+   "id": "engraved-plate-arrows",
+   "kind": "scene",
+   "slot": "P5",
+   "desc": "a full-screen engraving plate with a paper title and red dashed arrows bursting out",
+   "sig": [
+    "class=\"mark\"[^>]*d=\"M"
+   ],
+   "reels": [],
+   "where": "collage.py: scene type plate, marker arrows"
+  },
+  {
+   "id": "cutout-numbered-label-rows",
+   "kind": "frame",
+   "slot": "P6",
+   "desc": "the matte on cream paper with numbered paper labels in rows under the chin",
+   "sig": [
+    "class=\"num\""
+   ],
+   "reels": [],
+   "where": "collage.py: scene type list"
+  },
+  {
+   "id": "finale-path-flag-sun",
+   "kind": "outro",
+   "slot": "P7",
+   "desc": "the hook's zigzag climbs an engraved plate to a red flag under a yellow sun",
+   "sig": [
+    "class=\"sun\""
+   ],
+   "reels": [],
+   "where": "collage.py: scene type finale"
+  },
+  {
+   "id": "snap-zoom-108",
+   "kind": "transition",
+   "slot": null,
+   "desc": "snap zoom 1.08 on the plate, 2 frames in, cut back",
+   "sig": [
+    "tl\\.fromTo\\(\"#face\""
+   ],
+   "reels": [],
+   "where": "collage.py: zooms"
+  }
+ ],
+ "history": [],
+ "projects": {},
+ "reels": {}
+}
