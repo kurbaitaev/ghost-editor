@@ -6,7 +6,7 @@
 The order of image sources and their rules (references/broll.md 3, "Pictures"):
   1. Wikimedia Commons (wikimedia_fetch.py): archival / historical pictures first; public domain or CC, so they may go
      big (full screen when the 9:16 crop is >= 1080 wide). Licence, author and source page go into the manifest.
-  2. Google Images (google_images.py, Apify actor hooli/google-images-scraper): what Commons misses. Free-licence
+  2. Google Images (google_images.py, Apify actor johnvc/google-images-api): what Commons misses. Free-licence
      hosts (Commons, Pexels, Unsplash, Pixabay) are ranked first; anything else is the creator's: FRAMED only.
 A picture must say its line at a glance on a phone: a named, iconic subject (landmark, logo-free product, known place)
 beats a generic mood; no dim/flat B&W that hides the subject.
