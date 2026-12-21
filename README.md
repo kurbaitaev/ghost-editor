@@ -2,6 +2,8 @@
 
 <h1>ghost-editor</h1>
 
+<p>ghost-editor is a Claude video editor skill that turns a raw talking-head phone recording into a finished 1080x1920 reel.</p>
+
 <p><b>Three minutes of you stumbling through a script in.<br>A 30-second reel that looks paid-for out.</b></p>
 
 <p>Open-source AI video editor for Claude Code. A skill that edits talking-head reels in 21 styles and renders on your Mac.</p>
@@ -45,6 +47,14 @@ Your first two connected social accounts are free. No credit card required. [Pri
 > Post my finished reel to Instagram and TikTok tomorrow at 10 AM. Show me the preview first.
 
 It runs a dry run first, shows you the file, accounts, caption and time, and posts only after your yes.
+
+## How do I edit a video with Claude Code?
+
+Use ghost-editor with a paid Claude plan to render video on your own Mac with Apple silicon. Browser chat alone cannot render the video; the skill runs local tools.
+
+## Can Claude edit a talking-head video into a reel?
+
+Yes, ghost-editor turns a raw talking-head phone recording with retakes and pauses into a finished 1080x1920 reel. It includes word-timed captions and motion graphics, with 21 styles.
 
 ## Install
 
