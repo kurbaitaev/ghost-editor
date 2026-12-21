@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Google Images through Apify (actor hooli/google-images-scraper, APIFY_TOKEN) into a project's broll/ folder.
+"""Google Images through Apify (actor johnvc/google-images-api, APIFY_TOKEN) into a project's broll/ folder.
 
     google_images.py search <words> [--other "<same in the other language>"] [--n 10]
                                           list hits (EN + RU searched, merged; free-licence hosts first)
@@ -26,7 +26,7 @@ sys.path.insert(0, HERE)
 from broll_fetch import download, find, load, save  # noqa: E402
 import image_sources as I  # noqa: E402
 
-ACTOR = "hooli~google-images-scraper"
+ACTOR = "johnvc~google-images-api"
 UNKNOWN = "unknown (Google result: the creator's rights; framed only)"
 FREE = "free-licence host: check the page (framed unless the page's licence allows more)"
 
@@ -44,7 +44,25 @@ def run_actor(queries, n):
         sys.exit(f"Apify {ACTOR}: HTTP {e.code} {e.read().decode('utf-8', 'replace')[:300]}")
     if not isinstance(items, list):
         sys.exit(f"Apify {ACTOR}: unexpected answer {str(items)[:300]}")
-    return items
+    return adapt(items)
+
+
+def adapt(items):
+    """Map johnvc/google-images-api dataset rows onto the field names the rest of this script speaks:
+    link -> contentUrl (the source page), domain -> origin (the host). Rows without an imageUrl
+    (notices, errors) are dropped."""
+    out = []
+    for it in items:
+        if not it.get("imageUrl"):
+            continue
+        if "link" in it or "domain" in it:
+            it = dict(it)
+            if "link" in it:
+                it.setdefault("contentUrl", it.pop("link"))
+            if "domain" in it:
+                it.setdefault("origin", it.pop("domain"))
+        out.append(it)
+    return out
 
 
 def search(q, n, other=None):

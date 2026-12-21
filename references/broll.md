@@ -111,7 +111,7 @@ design, so the first three rows don't apply there. Sourcing, grade, motion, face
       (full screen only when `full_screen_ok`). The row keeps licence, author and source page; CC BY / BY-SA need the
       author named in the post caption. Commons search is literal: keep queries to 1-3 words, and use
       `wikimedia_fetch.py cats <words>` + `category "<name>"` for archives (e.g. a people's or a region's category).
-   2. **Google Images** (`google_images.py`, Apify actor hooli/google-images-scraper, billed per result): what
+   2. **Google Images** (`google_images.py`, Apify actor johnvc/google-images-api, billed per result): what
       Commons misses. No actor offers Google's usage-rights filter, so free-licence hosts (Commons, Pexels, Unsplash,
       Pixabay) are ranked first; the rest are the creator's work: FRAMED only (print, cut-out, page), never full
       screen. A Commons hit: re-fetch it with `wikimedia_fetch.py get <page>` for the real licence.
