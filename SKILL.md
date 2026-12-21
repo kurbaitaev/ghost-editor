@@ -3,7 +3,7 @@ name: ghost-editor
 description: "Open-source AI video editor for Claude Code. Turns a raw talking-head phone take into a finished vertical 1080x1920 reel for Instagram, TikTok or Shorts: the best take of each sentence, pause trimming, word-timed captions that never cover the face, motion scenes on the spoken word, sound effects and checked B-roll. Use for \"edit this\", \"make a reel\", \"make it look like this video\", \"add captions\", \"pick the best takes\", \"remove the pauses\", a re-cut or a named style. 21 named styles (recipes/, docs/PLAYBOOK.md): Clean OS, Seoul list, RESULT, Face RESULT, stan style, vector explainer, POV montage, Whiteboard, Kinetic doc, Step Deck, Product page, Tactile paper, Caption News, News Package, Telestrator, Halftone Dossier, Swiss Grid, Data Story, Hologram HUD, Paper collage, Solomon. Presets: clean, editorial, meme, cinematic, launch, kinetic, pop. Also posts or schedules the reel on Instagram, TikTok or YouTube Shorts via Zernio (\"post this video\", \"выложи\"). Not for landscape screen recordings."
 ---
 
-# ghost-editor
+# Ghost Editor
 
 **Posting.** When the user asks to post, publish, schedule or draft a video or reel ("post this video", "schedule it
 for tomorrow", "выложи", "опубликуй", "запланируй"), follow [the bundled Zernio skill](skills/zernio/SKILL.md) with
