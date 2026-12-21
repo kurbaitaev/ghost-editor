@@ -44,9 +44,9 @@ def translate(q, to):
     body = {"contents": [{"parts": [{"text": f"Translate this image-search query into {lang} as a natural search query "
                                               f"a native speaker would type. Proper names (villages, peoples, languages, people) are transliterated exactly, "
                                               f"never swapped for a similar-sounding name. Answer with the query only.\n\n{q}"}]}],
-            "generationConfig": {"temperature": 0, "thinkingConfig": {"thinkingBudget": 0}}}
+            "generationConfig": {"temperature": 0, "thinkingConfig": {"thinkingLevel": "minimal"}}}
     req = urllib.request.Request(
-        "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent",
+        "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent",
         data=json.dumps(body).encode(), headers={"Content-Type": "application/json", "x-goog-api-key": key})
     try:
         j = json.load(urllib.request.urlopen(req, timeout=60))
