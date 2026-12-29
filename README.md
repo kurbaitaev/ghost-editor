@@ -64,6 +64,13 @@ Paste into [Claude Code](https://claude.com/claude-code) or [Codex](https://open
 Install the ghost-editor skill: clone https://github.com/kurbaitaev/ghost-editor into ~/.claude/skills/ghost-editor (in Codex, also link it into ~/.codex/skills/ghost-editor) and follow its docs/INSTALL.md.
 ```
 
+Or install it as a Claude Code plugin, then ask Claude to "set up ghost-editor by following its docs/INSTALL.md":
+
+```text
+/plugin marketplace add kurbaitaev/ghost-editor
+/plugin install ghost-editor@ghost-editor
+```
+
 It installs on your own computer, so the ChatGPT and Claude chat apps can't do it: they can't reach your Mac.
 
 Already installed? Update to the latest version (your own edits stay):

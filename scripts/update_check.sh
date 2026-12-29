@@ -3,6 +3,7 @@
 # (answer cached in .git/ghost-editor-update-check); silent offline. Never changes the checkout: update.sh does that.
 #   bash ~/.claude/skills/ghost-editor/scripts/update_check.sh [--now]
 S="$(cd "$(dirname "$0")/.." && pwd)"
+case "$S" in */.claude/plugins/*) [ "$(basename "$0")" = update.sh ] && echo "Installed as a Claude Code plugin: update with /plugin instead."; exit 0;; esac
 cd "$S" 2>/dev/null && [ -d .git ] || exit 0
 cache=".git/ghost-editor-update-check"
 now=$(date +%s)
