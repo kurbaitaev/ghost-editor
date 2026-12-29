@@ -10,7 +10,7 @@ for tomorrow", "выложи", "опубликуй", "запланируй"), fo
 the finished video, also for a reel edited elsewhere. It starts with a dry run that sends nothing
 (`scripts/publish_prep.py`) and posts only after the user's yes on the preview. For editing alone, skip Zernio.
 
-**Updates.** Once per session, before the first job, run `bash ~/.claude/skills/ghost-editor/scripts/update_check.sh`
+**Updates.** Once per session, before the first job, run `bash $S/scripts/update_check.sh`
 (silent when current). If it prints a line, tell the user; `scripts/update.sh` updates when they agree.
 
 
@@ -20,7 +20,8 @@ math, zoom tweens, captions, SFX levels, asset copying, QA. Nothing on
 screen says anything the speaker did not say. A meme is a reaction, so it
 lands ON or just AFTER the punchline, never before it.
 
-Skill dir: `~/.claude/skills/ghost-editor` (below: `$S`). A reel project is any
+Skill dir: the folder that holds this file, `${CLAUDE_SKILL_DIR}` (below: `$S`; a git install is
+`~/.claude/skills/ghost-editor`, a plugin install is elsewhere, so read that path in any doc or template as `$S`). A reel project is any
 directory (`$P`); `build.mjs` copies what it needs into `$P/assets` so the
 project renders on its own.
 

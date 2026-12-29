@@ -5,7 +5,7 @@ frame, then net displacement over sliding 0.2 / 0.4 s windows. A head turn = sus
 Only frames visible in the final edit are reported (windows covered by full-screen scenes are skipped).
 usage: headmotion.py <cut.mp4> <edl_map.json> [hidden.json]   (hidden.json: [[t0,t1],...] scene windows)"""
 import cv2, numpy as np, json, sys, os
-MODEL = os.path.expanduser("~/.claude/skills/ghost-editor/library/models/face_detection_yunet_2023mar.onnx")
+MODEL = os.path.join(os.path.dirname(os.path.realpath(__file__)), "..", "library", "models", "face_detection_yunet_2023mar.onnx")
 src, edl = sys.argv[1], json.load(open(sys.argv[2], encoding="utf-8"))
 hidden = json.load(open(sys.argv[3], encoding="utf-8")) if len(sys.argv) > 3 else []
 cap = cv2.VideoCapture(src); fps = cap.get(cv2.CAP_PROP_FPS)

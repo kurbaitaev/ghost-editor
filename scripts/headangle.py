@@ -5,7 +5,7 @@ usage: headangle.py <cut.mp4> <edl_map.json> [hidden.json]"""
 import cv2, numpy as np, json, sys, os
 import mediapipe as mp
 from mediapipe.tasks.python import vision, BaseOptions
-MODEL = os.path.expanduser("~/.claude/skills/ghost-editor/library/models/face_landmarker.task")
+MODEL = os.path.join(os.path.dirname(os.path.realpath(__file__)), "..", "library", "models", "face_landmarker.task")
 lm = vision.FaceLandmarker.create_from_options(vision.FaceLandmarkerOptions(
     base_options=BaseOptions(model_asset_path=MODEL), running_mode=vision.RunningMode.VIDEO,
     output_facial_transformation_matrixes=True, num_faces=1))

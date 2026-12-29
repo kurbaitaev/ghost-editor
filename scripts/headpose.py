@@ -3,7 +3,7 @@
 yaw = (nose_x - eye_mid_x) / eye_dist ; pitch = (nose_y - eye_y) / eye_dist ; roll = eye-line angle.
 Flags runs where yaw/pitch leave the speaker's own median band. usage: headpose.py <video> <edl_map.json>"""
 import cv2, numpy as np, json, sys, os
-MODEL = os.path.expanduser("~/.claude/skills/ghost-editor/library/models/face_detection_yunet_2023mar.onnx")
+MODEL = os.path.join(os.path.dirname(os.path.realpath(__file__)), "..", "library", "models", "face_detection_yunet_2023mar.onnx")
 cap = cv2.VideoCapture(sys.argv[1]); fps = cap.get(cv2.CAP_PROP_FPS)
 det = None; rows = []
 i = 0

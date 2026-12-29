@@ -1,0 +1,14 @@
+{
+  "name": "ghost-editor",
+  "description": "Ghost Editor is a free, MIT-licensed, open-source skill for Claude Code that turns talking-to-camera recordings into captioned vertical videos. It also runs in Codex.",
+  "owner": {
+    "name": "Magomed Kurbaitaev"
+  },
+  "plugins": [
+    {
+      "name": "ghost-editor",
+      "source": "./",
+      "description": "Ghost Editor is a free, MIT-licensed, open-source skill for Claude Code that turns talking-to-camera recordings into captioned vertical videos. It also runs in Codex."
+    }
+  ]
+}
