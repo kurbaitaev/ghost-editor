@@ -8,6 +8,8 @@
 
 <p>Open-source AI video editor for Claude Code. A skill that edits talking-head reels in 21 styles and renders on your Mac.</p>
 
+<p>No Mac or Claude Code? Send clips to the <a href="https://t.me/ghosteditor_agent_bot?start=site100-gh9e8e10">Ghost Editor Telegram bot</a> and get a finished vertical reel back in the chat. The first 100 people get one free reel; paid plans follow.</p>
+
 [![ghost-editor.dev](https://img.shields.io/badge/site-ghost--editor.dev-black?style=flat)](https://ghost-editor.dev)
 [![Stars](https://img.shields.io/github/stars/kurbaitaev/ghost-editor?style=flat&color=black)](https://github.com/kurbaitaev/ghost-editor/stargazers)
 [![MIT](https://img.shields.io/badge/license-MIT-black?style=flat)](LICENSE)
