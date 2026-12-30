@@ -113,8 +113,14 @@ def main():
         meta["source_url"] = origin
         if path.lower().endswith(STILL):
             sh(["ffmpeg", "-v", "error", "-y", "-i", path, "-vf", ",".join(([f"crop={a.crop}"] if a.crop else []) + [f"scale={a.w * 2}:-2"]), "-update", "1", os.path.join(out, "image.png")])
-            sh(["ffmpeg", "-v", "error", "-y", "-i", os.path.join(out, "image.png"), "-vf", "scale=360:-2", "-update", "1", os.path.join(out, "preview.png")])
-            meta.update(image="image.png", has_alpha=False, has_audio=False, **({"sfx": a.sfx} if a.sfx else {}))
+            pix = sh(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=pix_fmt", "-of", "csv=p=0",
+                      os.path.join(out, "image.png")]).stdout.strip()
+            alpha = pix.startswith(("rgba", "ya", "bgra", "argb", "abgr"))   # a transparent PNG / WebP sticker
+            # preview over magenta like the clips, so the "magenta = transparent" check below works for stills too
+            sh(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", "color=0xff00ff:s=16x16", "-i", os.path.join(out, "image.png"),
+                "-filter_complex", "[1:v]scale=360:-2[m];[0:v][m]scale2ref[b][m2];[b][m2]overlay", "-frames:v", "1", "-update", "1",
+                os.path.join(out, "preview.png")])
+            meta.update(image="image.png", has_alpha=alpha, has_audio=False, **({"sfx": a.sfx} if a.sfx else {}))
         else:
             dur_src = float(sh(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", path]).stdout)
             t_out = min(a.t_out or dur_src, dur_src)

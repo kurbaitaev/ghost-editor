@@ -738,7 +738,7 @@ for (const b of beatsList) {
         tl.push(`tl.to("#${id}-in", { autoAlpha: 0, scale: 0.85, duration: 0.15 }, ${r3(t0 + md - 0.17)});`);
         if (b.sfx) beatSfx(b, t0, null, "meme extra");
       } else {
-        inner = `<div id="${id}-in" class="ov meme-img" style="left:${x}px;top:${y}px;width:${w}px"><img src="${dst}"/></div>`;
+        inner = `<div id="${id}-in" class="ov meme-img${meta.has_alpha ? " meme-cut" : ""}" style="left:${x}px;top:${y}px;width:${w}px"><img src="${dst}"/></div>`;
         tl.push(`ft("#${id}-in", { autoAlpha: 0, scale: 0.5, rotation: ${tilt + 14} }, { autoAlpha: 1, scale: 1, rotation: ${tilt}, duration: 0.32, ease: "back.out(2)" }, ${t0});`);
         // default punch: vine boom when the (private) rip kit has it, else the CC0 deep boom, else a licensed impact
         const memeDefault = meta.sfx && sfxManifest[meta.sfx] ? meta.sfx : sfxManifest["vine-boom"] ? "vine-boom" : sfxManifest["deep-boom"] ? "deep-boom" : "cinematic-deep-boom" in sfxManifest ? "cinematic-deep-boom" : "impact";
@@ -1017,6 +1017,9 @@ const html = `<!doctype html>
   .logo img { width: 60%; height: 60%; object-fit: contain; }
   .meme-img { background: #fff; padding: 8px; border-radius: 14px; box-shadow: 0 18px 50px rgba(0,0,0,.4); }
   .meme-img img { width: 100%; display: block; border-radius: 8px; }
+  /* a still with real alpha (meta.has_alpha): no white card, drop shadow like the keyed clips */
+  .meme-cut { background: none; padding: 0; border-radius: 0; box-shadow: none; }
+  .meme-cut img { border-radius: 0; filter: drop-shadow(0 16px 30px rgba(0,0,0,.45)); }
   .meme-clip video { filter: drop-shadow(0 16px 30px rgba(0,0,0,.45)); }
   .meme-framed { background: #fff; padding: 8px; border-radius: 14px; box-shadow: 0 18px 50px rgba(0,0,0,.4); }
   .meme-framed video { filter: none; border-radius: 8px; }
