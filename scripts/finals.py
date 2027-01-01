@@ -50,7 +50,21 @@ import argparse
 import contextlib
 import csv
 import datetime as dt
-import fcntl
+try:
+    import fcntl
+except ImportError:  # Windows: the same exclusive, non-blocking lock through msvcrt
+    import msvcrt
+
+    class fcntl:
+        LOCK_EX, LOCK_NB, LOCK_UN = 2, 4, 8
+
+        @staticmethod
+        def flock(f, op):
+            f.seek(0)
+            try:
+                msvcrt.locking(f.fileno(), msvcrt.LK_UNLCK if op & 8 else msvcrt.LK_NBLCK, 1)
+            except PermissionError as e:
+                raise BlockingIOError(*e.args) from e
 import hashlib
 import json
 import os
